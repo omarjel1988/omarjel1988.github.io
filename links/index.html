@@ -30,7 +30,10 @@ textarea{width:100%;height:200px;margin-top:14px;font:16px/1.6 "Readex Pro",Taho
 <script>{const b=document.getElementById('copy'),t=document.getElementById('all');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.value);b.textContent='نُسخت الروابط'}catch{t.hidden=false;t.focus();t.select();b.textContent='انسخ النص من الأسفل'}setTimeout(()=>b.textContent='نسخ كل الروابط',2500)})}
 // موقع سناب شات يرد Bad Request في بعض المتصفحات غير كروم: داخل تطبيقات أندرويد يُفتح الرابط في كروم، وفي غيرها يظهر الاسم للنسخ
-{const u=navigator.userAgent,a=document.querySelector('a[href*="snapchat.com"]'),n=document.getElementById('snap');
+{const u=navigator.userAgent,a=document.querySelector('a[href*="snapchat.com"]'),n=document.getElementById('snap'),
+to=(a,app)=>{const h=a.href;a.removeAttribute('target');a.href='intent://'+h.slice(8)+'#Intent;scheme=https;package='+app+';S.browser_fallback_url='+encodeURIComponent(h)+';end'};
+// يوتيوب يُفتح في تطبيقه على أندرويد، ومن ليس عنده التطبيق يُفتح له الرابط العادي
+if(/Android/i.test(u))to(document.querySelector('a[href*="youtube.com"]'),'com.google.android.youtube');
 if(!/Chrome[/]|CriOS/.test(u)||/SamsungBrowser|Edg|OPR|YaBrowser|MiuiBrowser|HuaweiBrowser|Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|; wv[)]/i.test(u)){document.getElementById('hint').hidden=false;
-if(/Android/i.test(u)&&!/SamsungBrowser/.test(u)){const h=a.href;a.removeAttribute('target');a.href='intent://'+h.slice(8)+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(h)+';end'}}
+if(/Android/i.test(u)&&!/SamsungBrowser/.test(u))to(a,'com.android.chrome')}
 n.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('laallahumltm');n.textContent='نُسخ الاسم';setTimeout(()=>n.textContent='laallahumltm',2000)}catch{getSelection().selectAllChildren(n)}})}</script></body></html>
